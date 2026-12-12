@@ -59,9 +59,15 @@ h2{font-size:clamp(28px,5vw,38px)}
 .big.alt{background:var(--cyan)}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 #rnote[hidden]{display:none}
+.stk{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 14px}
+.stk figure,#newStk{margin:0;text-align:center;font-size:13px;font-weight:800;line-height:1.2}
+.stk img,#newStk img{display:block;width:100%;max-width:120px;margin:0 auto 4px;aspect-ratio:1;border-radius:50%;border:6px solid #3a2a4a;background:#2a0f3d}
+.t0 img{filter:grayscale(1) brightness(.35)}.t1 img{border-color:#cd7f32}.t2 img{border-color:#dfe6f2}.t3 img{border-color:#ffd34d;box-shadow:0 0 18px #ffd34d}
+#newStk{position:absolute;top:12px;right:18px;width:96px;font-size:12px}#newStk[hidden]{display:none}
+#newStk img{animation:wob 1s ease-in-out infinite alternate}@keyframes wob{to{transform:rotate(8deg) scale(1.08)}}
 small{display:block;margin-top:16px;opacity:.8;font-size:14px}
 @media(min-width:900px){#shop{justify-items:start;padding-left:4vw}}
-#shop .card{max-width:740px;padding:clamp(16px,3vw,26px)}
+#shop .card{position:relative;max-width:740px;padding:clamp(16px,3vw,26px)}
 #shop h2{margin-bottom:4px}
 .card .kib{margin:0 0 4px}
 h3{font-size:17px;margin:10px 0 2px;color:var(--cyan)}
@@ -110,7 +116,7 @@ h3{font-size:17px;margin:10px 0 2px;color:var(--cyan)}
       <li><b>Sbírej</b> rybu, klubko, šantu, mléko a zrcadlo</li>
       <li><b>Psí granule</b> padají ze sestřelených psů. Po každém bossovi za ně na stanici Mléčná dráha koupíš vylepšení</li>
     </ul>
-    <button id="go" class="big">Hrát</button>
+    <div class="btns"><button id="go" class="big">Hrát</button><button id="albT" class="big alt"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="vertical-align:-3px"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z" fill="currentColor"/></svg> Album</button></div>
     <small>P pauza · M zvuk · nejlepší skóre <span id="best0">0</span></small>
   </div>
 </section>
@@ -118,6 +124,7 @@ h3{font-size:17px;margin:10px 0 2px;color:var(--cyan)}
 <section id="shop" class="ov" hidden>
   <div class="card">
     <h2>Mléčná dráha</h2>
+    <figure id="newStk" hidden><img alt=""><span>Nová samolepka!</span></figure>
     <p class="kib" aria-label="Granule"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="#c98a3e"/><circle cx="8" cy="8" r="2.4" fill="#6b3d14"/><circle cx="5.8" cy="5.6" r="1.5" fill="#ffe2a8"/></svg> <b id="kibS">0</b></p>
     <h3>Mléčný bar · Kocour Fousek</h3>
     <p class="say" id="sayB"></p>
@@ -137,6 +144,15 @@ h3{font-size:17px;margin:10px 0 2px;color:var(--cyan)}
   </div>
 </section>
 
+<section id="album" class="ov" hidden>
+  <div class="card">
+    <h2>Album samolepek</h2>
+    <div id="stk" class="stk"></div>
+    <small>Za každého poraženého bosse samolepka: 1. smyčka bronzová, 2. stříbrná, 3. zlatá.</small>
+    <p><button id="albBack" class="big"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="vertical-align:-3px"><path d="M17 10H5M10 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Zpět</button></p>
+  </div>
+</section>
+
 <section id="over" class="ov" hidden>
   <div class="card">
     <h2>Impérium vyhrálo tohle kolo</h2>
@@ -147,6 +163,7 @@ h3{font-size:17px;margin:10px 0 2px;color:var(--cyan)}
     <div class="btns">
       <button id="retry" class="big alt"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="vertical-align:-3px"><path d="M16 10a6 6 0 1 1-2-4.5M16 3v4h-4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Zkusit sektor <span id="rsec">2</span> znovu</button>
       <button id="again" class="big">Znovu do vesmíru</button>
+      <button id="albO" class="big alt"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="vertical-align:-3px"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z" fill="currentColor"/></svg> Album</button>
     </div>
     <small id="rnote">Sektor začneš znovu se 3 životy, ale bez vylepšení, granulí a bodů.</small>
   </div>
@@ -198,6 +215,7 @@ const BOSSES=[
   {name:'Císař Hafan I.',hp:1400,r:100,ox:-40,intro:'KLEKNI PŘED CÍSAŘEM VŠECH PSŮ!',taunts:['Celý vesmír bude šedý!','Ty jedna… barevná… KOČKO!','Moje oči střílí taky!','Sedni! Lehni! Prohraj!']}
 ];
 const NB=BOSSES.length;
+const HAF=['HAF! Odstup!','Nelez mi na čumák!','Osobní zóna, kočko!'];
 const WORDS=['MŇAU!','PRSK!','FRRR!','BUM!','PUF!','ŇAF?!','KABUM!','VRRR!','MŇAM!','ŠŠŠ!','WOW!','ZÁŘ!'];
 const SUBS=['Šedé stíhačky na obzoru','Psí letka útočí','Impérium posílá posily','Vrrr… haf haf haf','Barvy jsou v ohrožení','Bulldozí eskadra se blíží'];
 const CAT='<svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 3l5 5h8l5-5v11a9 8 0 0 1-18 0z" fill="#ffa040"/><circle cx="9" cy="13" r="1.7" fill="#14031f"/><circle cx="15" cy="13" r="1.7" fill="#14031f"/><path d="M11 16h2l-1 1.2z" fill="#ff8fb1"/></svg>';
@@ -282,6 +300,7 @@ function nextWave(){
   queue=[];let t=1.4;const n=Math.min(20,4+Math.ceil(wave*1.2)),kinds=kindsFor(wave);
   for(let i=0;i<n;i++){const k=pick(kinds);queue.push({t,f:()=>formation(k,d)});t+=Math.max(1.1,R(1.8,2.6)-wave*.04)}
   if((wave-1)%4===0){banner=[`Sektor ${sector+1}`,SECTORS[sector%NB]+(loop?` · smyčka ${loop+1}`:''),3,3];if(beaten)trip=Math.max(trip,.9)}
+  if((wave-1)%(4*NB)===0&&loop)banner=['Impérium vrací úder!',`Psí vysavače znovu vysály barvy · smyčka ${loop+1}`,4,4];
   else banner=[`Vlna ${wave}`,pick(SUBS),2.4,2.4];
 }
 function formation(k,d){
@@ -304,9 +323,9 @@ function foe(type,x,y,o={}){
   foes.push(e);return e;
 }
 function spawnBoss(){
-  const k=sector%NB,def=BOSSES[k],hp=Math.ceil(def.hp*(1+loop*.7));
+  const k=sector%NB,def=BOSSES[k],hp=Math.ceil(def.hp*(1+loop*.7)*(k===2?1:1+.15*(P.up.dmg+P.up.rof+P.up.kit)));
   boss=foe('boss',W+240,H/2,{d:1+(wave-1)*.07});
-  Object.assign(boss,{k,hp,max:hp,r:def.r,ox:def.ox,name:def.name,fire:3,fire2:4.5,spawn:7,talk:7,hist:[],dir:Math.PI,tpT:4,tp:0,alpha:1,sp:0,bm:3,cl:0,ph2:0,re:0,wag:0,dash:0,da:Math.PI});
+  Object.assign(boss,{k,hp,max:hp,r:def.r,ox:def.ox,name:def.name,fire:3,fire2:4.5,spawn:7,talk:7,hist:[],dir:Math.PI,tpT:4,tp:0,alpha:1,hn:0,hf:0,sp:0,bm:3,cl:0,ph2:loop?1:0,re:0,wag:0,dash:0,da:Math.PI});
   speech=[def.intro,3.5];bark();
   if(k===2)for(let i=0;i<11;i++){const s=foe('seg',W+240,H/2);Object.assign(s,{owner:boss,idx:i,immune:true,fire:R(2,5),h:boss.h})}
   if(k===3)addPoms(4);
@@ -319,7 +338,7 @@ const tailTip=e=>{const a=-1.1+e.wag*.6;return{x:e.x+38+Math.cos(a)*46+Math.sin(
 
 const BUPD=[
   (e,dt)=>{ // Poručík Vrtiocas: vrtící ocas stříká kosti obloukem, výpady „aport"
-    const rage=e.hp<e.max/2,s=Math.sqrt(e.d*(rage?1.25:1)),hx=W-Math.min(150,W*.28);
+    const rage=loop>0||e.hp<e.max/2,s=Math.sqrt(e.d*(rage?1.25:1)),hx=W-Math.min(150,W*.28);
     e.wag=Math.sin(e.t*(rage?11:7));
     if(!e.dash){
       e.x+=(hx-e.x)*Math.min(1,dt*1.5);e.y+=(H/2+Math.sin(e.t*1.3)*(H/2-90)-e.y)*Math.min(1,dt*3);
@@ -337,14 +356,14 @@ const BUPD=[
   },
   (e,dt)=>{ // Admirál Šedobradek: kruhy kostí, trojice, kamikadze
     e.x+=(W-Math.min(190,W*.32)-e.x)*Math.min(1,dt*.8);e.y=H/2+Math.sin(e.t*.6)*(H/2-110);
-    const rage=e.hp<e.max/2,s=Math.sqrt(e.d*(rage?1.3:1));
+    const rage=loop>0||e.hp<e.max/2,s=Math.sqrt(e.d*(rage?1.3:1));
     if(e.t<2)return;
     if((e.fire-=dt)<=0){e.fire=rage?1.6:2.4;ring(e.x-70,e.y,rage?22:16,150*s,e.t)}
     if((e.fire2-=dt)<=0){e.fire2=rage?1.1:1.8;fan(e.x-70,e.y+30,3,.35,240*s)}
     if((e.spawn-=dt)<=0){e.spawn=rage?5:7;for(let i=0;i<3;i++)foe('diver',e.x,e.y+(i-1)*60,{d:e.d})}
   },
   (e,dt)=>{ // Baronka Klobása: jezevčí had, zranitelná jen hlava
-    const rage=e.hp<e.max/2;e.tt=(e.tt||0)+dt*(rage?1.35:1)*(1+loop*.15);
+    const rage=loop>0||e.hp<e.max/2;e.tt=(e.tt||0)+dt*(rage?1.35:1)*(1+loop*.15);
     const tx=W*.6+Math.cos(e.tt*.55)*W*.32,ty=H/2+Math.sin(e.tt*1.1)*(H/2-80),ox=e.x,oy=e.y;
     e.x+=(tx-e.x)*Math.min(1,dt*3);e.y+=(ty-e.y)*Math.min(1,dt*3);
     if(Math.hypot(e.x-ox,e.y-oy)>.01)e.dir=Math.atan2(e.y-oy,e.x-ox);e.rot=e.dir+Math.PI;
@@ -365,7 +384,7 @@ const BUPD=[
     }
   },
   (e,dt)=>{ // Mops Mozkoun: teleport, naváděné kosti, psychovlny, klony
-    const rage=e.hp<e.max*.35,s=Math.sqrt(e.d);
+    const rage=loop>0||e.hp<e.max*.35,s=Math.sqrt(e.d);
     if(e.t<2.5){e.x+=(W-150-e.x)*Math.min(1,dt*1.5);e.y+=(H/2-e.y)*Math.min(1,dt*1.5);return}
     if(!e.tp&&(e.tpT-=dt)<=0){e.tp=1;e.tpp=0;e.nx=R(W*.5,W-110);e.ny=R(120,H-120)}
     if(e.tp){
@@ -385,7 +404,7 @@ const BUPD=[
   },
   (e,dt)=>{ // Císař Hafan I.: tři fáze, spirály a laserové oči
     e.x+=(W-Math.min(230,W*.36)-e.x)*Math.min(1,dt*.7);e.y=H/2+Math.sin(e.t*.45)*(H/2-150);
-    const ph=e.hp>e.max*.66?0:e.hp>e.max*.33?1:2,s=Math.sqrt(e.d);
+    const ph=e.hp>e.max*.66&&!loop?0:e.hp>e.max*.33?1:2,s=Math.sqrt(e.d);
     if(ph!==e.ph2){e.ph2=ph;speech=[ph===1?'Teď uvidíš moje oči!':'DOST! VŠECHNO NA KOČKU!',3];shake=calm?0:20;flash=.15;trip=1;e.bm=1.5}
     if(e.t<2.5)return;
     const arms=ph===2?3:2;
@@ -456,7 +475,7 @@ function updFoe(e,dt){
     if((e.fire-=dt)<=0&&e.go<5){e.fire=R(2.6,3.4)/e.d;e.open=1;e.fired=0;e.go++}
     if(e.open>0&&e.open<.55&&!e.fired){e.fired=1;fan(e.x-30,e.y,5,.8,220*sd)}
     break;
-  case 'boss':BUPD[e.k](e,dt);break;
+  case 'boss':BUPD[e.k](e,dt*(1+.2*loop));break; // od 2. smyčky rychlejší
   }
   if(e.type!=='boss'&&!e.owner&&(e.x<-130||(e.t>2&&(e.x>W+260||e.y<-160||e.y>H+160))))e.dead=2;
 }
@@ -525,6 +544,7 @@ function bossDown(e){
   boss=null;speech=null;beams.length=0;pwaves.length=0;ebs.length=0;
   for(const o of foes)kill(o,'clear');
   beaten++;st={x:W+260,t:0,out:0};
+  const tier=Math.min(3,loop+1);if(album[e.k]<tier){album[e.k]=tier;st.stk=e.k+1;try{localStorage.setItem('micka-album',JSON.stringify(album))}catch(x){}}
   drop(e.x-60,e.y,'crystal');
   banner=e.k===NB-1?['Císař padl!','Vesmír je zase barevný · další smyčka bude těžší',4,4]:[`${e.name} poražen!`,'Vesmír získal zpět další barvy · kurz na Mléčnou dráhu',3.4,3.4];
   shake=calm?0:30;trip=1;flash=.18;meow(1.3,.35);
@@ -583,7 +603,7 @@ function update(dt){
   if((chainT-=dt)<=0)chain=0;
   shake=Math.max(0,shake-dt*45);flash-=dt;
   trip+=((P.nip>0?1:0)-trip)*Math.min(1,dt*2);
-  col+=(Math.min(1,beaten/NB)-col)*Math.min(1,dt*.7);
+  col+=(Math.min(1,beaten/NB-loop)-col)*Math.min(1,dt*.7);
   const vac=foes.some(e=>e.type==='vacuum'&&!e.dead);gray+=((vac?1:0)-gray)*Math.min(1,dt*(vac?.6:2.5));
   const wt=calm?0:trip*9+(P.conf>0?16:0)+(boss&&boss.k===4?2.5:0)+[0,1.5,0,1.5,1,2.5][sector%NB]*col;
   wob+=(wt-wob)*Math.min(1,dt*3);
@@ -612,6 +632,11 @@ function update(dt){
     }
   }
   for(const e of foes)if(!e.dead)updFoe(e,dt);
+  if(boss&&!boss.dead&&boss.k!==2&&boss.t>2.5&&!P.dead){ // hafnutí zblízka (Baronka ho nemá)
+    const b=boss,near=!b.dash&&b.alpha>=.5&&Math.hypot(b.x+b.ox-P.x,b.y-P.y)<b.r+120;
+    if(b.hf>0){if((b.hf-=dt)<=0){b.hn=0;ring(b.x+b.ox,b.y,32,280,R(0,TAU));speech=[pick(HAF),1.6];shake=calm?0:10}}
+    else if((b.hn=near?b.hn+dt:Math.max(0,b.hn-dt))>1){b.hf=.6;tone('sawtooth',90,260,.6,.07)}
+  }
   if(boss&&!boss.dead&&boss.t>3&&(boss.talk-=dt)<=0){boss.talk=R(6,9);speech=[pick(BOSSES[boss.k].taunts),2.8]}
   if(!P.dead)for(const e of foes){
     if(e.dead||e.alpha<.5||Math.hypot(e.x+e.ox-P.x,e.y-P.y)>e.r*.8+14*P.sc)continue;
@@ -972,7 +997,9 @@ function drawFoe(e){
     g.fillStyle=c1;C(0,0,14);g.fillStyle=hsl(e.h+T*200,100,60);C(0,0,5);
     break;
   case 'seg':seg(e,c1,c2,c3);break;
-  case 'boss':BDRAW[e.k](e,c1,c2,c3);break;
+  case 'boss':
+    if(e.hf>0){const q=1-e.hf/.6;g.strokeStyle=`rgba(255,50,70,${.5+.5*Math.sin(T*40)**2})`;g.lineWidth=6;g.beginPath();g.arc(e.ox,0,e.r+20+40*q,0,TAU);g.stroke();g.scale(1+.18*q,1+.18*q)}
+    BDRAW[e.k](e,c1,c2,c3);break;
   }
   g.restore();
 }
@@ -1213,6 +1240,18 @@ const barOk=id=>id==='milk'?P.lives<6+P.up.nine:id==='cream'?!st.cream&&!P.shiel
 /* obrázky do obchodu: kreslí se stejnými funkcemi jako power-upy, aby je poznalo i dítě, které ještě nečte */
 const ICON={};
 function catHead(x,y,r){g.fillStyle='#ffa040';F(x-r,y-r*.2,x-r*.8,y-r*1.5,x-r*.1,y-r*.8);F(x+r,y-r*.2,x+r*.8,y-r*1.5,x+r*.1,y-r*.8);C(x,y,r);g.fillStyle='#14031f';C(x-r*.35,y,r*.18);C(x+r*.35,y,r*.18)}
+let album=[0,0,0,0,0,0],STK=null; // album: nejlepší samolepka každého bosse (0 žádná, 1 bronz, 2 stříbro, 3 zlato)
+function makeStickers(){ // portréty bossů v plných barvách
+  const c=document.createElement('canvas');c.width=c.height=160;const keep=g;g=c.getContext('2d');STK=[];
+  const FIT=[[1.3,40,6],[.9,45,4],[1.1,-18,0],[.85,45,0],[1.05,10,4],[.72,16,6]]; // zvětšení a posun, naladěno okem
+  for(let k=0;k<NB;k++){
+    const[sc,dx,dy]=FIT[k],e={type:'boss',k,x:0,y:0,t:0,h:k*55+20,hp:0,max:1,flash:0,wag:0,dash:0,da:Math.PI,dir:Math.PI,rot:0,immune:false,ox:0,r:BOSSES[k].r},cs=foeCol(e);
+    g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,160,160);g.translate(80+dx,80+dy);g.scale(sc,sc);g.strokeStyle='#1a0428';g.lineWidth=2;g.lineJoin='round';
+    if(k===2)for(const[x,i]of[[50,10]]){g.save();g.translate(x,4);g.rotate(Math.PI);seg({...e,type:'seg',idx:i,owner:e,rot:Math.PI},...cs);g.restore()}
+    BDRAW[k](e,...cs);STK.push(c.toDataURL());
+  }
+  g=keep;
+}
 function makeIcons(){
   const c=document.createElement('canvas');c.width=c.height=96;const keep=g;g=c.getContext('2d');
   const badge=h=>{g.fillStyle='rgba(20,4,32,.6)';C(24,24,21);g.strokeStyle=hsl(h,100,65);g.lineWidth=3;g.stroke()};
@@ -1242,6 +1281,7 @@ function stock(){
 }
 function openShop(){mode='shop';Object.assign(st,{milk:0,cream:0,whip:0});say(0,SAY);say(1,SAY);
   if(P.lives<4){P.lives=4;$('sayB').textContent='„Na posilněnou! Doplnil jsem ti životy na 4.“';meow(1.25,.25)} // po příletu vždy aspoň 4 životy, další se kupují
+  $('newStk').hidden=!st.stk;if(st.stk){if(!STK)makeStickers();$('newStk').className='t'+album[st.stk-1];$('newStk').querySelector('img').src=STK[st.stk-1]}
   stock();showOv('shop');$('leave').focus()}
 function buy(id){
   const w=WORK.find(x=>x.id===id);
@@ -1280,7 +1320,7 @@ function hud(){
   setT('pw',[P.fish>0&&`Ryba ${Math.ceil(P.fish)}`,P.yarn>0&&`Klubko ${Math.ceil(P.yarn)}`,P.nip>0&&`Šanta ${Math.ceil(P.nip)}`,P.mir>0&&`Zrcadlo ${Math.ceil(P.mir)}`,P.conf>0&&'Hlava se točí!'].filter(Boolean).join(' · '));
   const b=Math.round(P.bomb*100);if(hc.b!==b){hc.b=b;$('bombFill').style.width=b+'%';$('bombBtn').classList.toggle('ready',b>=100)}
 }
-function showOv(id){for(const s of['title','paused','over','shop'])$(s).hidden=s!==id;document.body.classList.toggle('playing',mode!=='title')}
+function showOv(id){for(const s of['title','paused','over','shop','album'])$(s).hidden=s!==id;document.body.classList.toggle('playing',mode!=='title')}
 function saveBest(){try{localStorage.setItem('micka-best',best)}catch(e){}}
 function start(){audioInit();reset();mode='play';aim=null;showOv(null);document.activeElement?.blur()}
 function gameOver(){
@@ -1328,6 +1368,10 @@ const play=()=>{if(!isFs()&&!navigator.standalone&&matchMedia('(pointer: coarse)
 $('leave').onclick=leave;
 $('shop').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b&&!b.disabled)buy(b.dataset.b)});
 $('go').onclick=play;$('again').onclick=play;
+let albFrom='title';
+for(const id of['albT','albO'])$(id).onclick=()=>{albFrom=mode==='over'?'over':'title';if(!STK)makeStickers();
+  $('stk').innerHTML=BOSSES.map((b,k)=>`<figure class="t${album[k]}"><img src="${STK[k]}" alt="">${album[k]?b.name:'?'}</figure>`).join('');showOv('album');$('albBack').focus()};
+$('albBack').onclick=()=>{showOv(albFrom);$(albFrom==='over'?'again':'go').focus()};
 $('retry').onclick=()=>{const s=sector;play();jumpTo(s*4+1)}; // znovu od 1. vlny sektoru, vylepšení a granule smazal reset()
 $('fsBtn').onclick=fsToggle;
 if(!(document.fullscreenEnabled||document.webkitFullscreenEnabled))$('fsBtn').remove();$('resume').onclick=togglePause;
@@ -1345,11 +1389,11 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 /* skok na vlnu n po start(): předchozí bossové se počítají jako poražení, barvy podle nich */
-function jumpTo(n){n=Math.max(1,n);wave=n-1;sector=Math.floor(wave/4);beaten=sector;col=Math.min(1,beaten/NB);clearT=.3}
+function jumpTo(n){n=Math.max(1,n);wave=n-1;sector=Math.floor(wave/4);beaten=sector;loop=Math.floor(sector/NB);col=Math.min(1,beaten/NB-loop);clearT=.3}
 /* ladicí vstup: #wave-N skočí rovnou na vlnu N (např. #wave-4 = první boss) */
 function debugJump(){const m=/^#wave-(\d+)$/.exec(location.hash);if(!m)return;start();jumpTo(+m[1])}
 function boot(data){
-  try{best=+localStorage.getItem('micka-best')||0}catch(e){}
+  try{best=+localStorage.getItem('micka-best')||0;album=JSON.parse(localStorage.getItem('micka-album'))||album}catch(e){}
   best=Math.max(best,data?.best||0);
   $('best0').textContent=best.toLocaleString('cs-CZ');
   setMute(muted);reset();showOv('title');
