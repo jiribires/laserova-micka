@@ -349,7 +349,7 @@ const BUPD=[
     }else{
       e.dash+=dt;
       if(e.dash<.8){e.da=Math.atan2(P.y-e.y,P.x-e.x);e.x+=(hx+25-e.x)*Math.min(1,dt*4)}
-      else if(e.dash<1.45){const v=(rage?760:640)*s;e.x+=Math.cos(e.da)*v*dt;e.y+=Math.sin(e.da)*v*dt}
+      else if(e.dash<1.45){const v=W*(rage?.7:.6)*s;e.x+=Math.cos(e.da)*v*dt;e.y+=Math.sin(e.da)*v*dt}
       else{e.x+=(hx-e.x)*Math.min(1,dt*2.5);if(e.dash>2.6){e.dash=0;e.spawn=rage?3.5:5.5}}
       e.x=Math.max(60,Math.min(W+40,e.x));e.y=Math.max(50,Math.min(H-50,e.y));
     }
