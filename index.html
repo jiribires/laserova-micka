@@ -165,7 +165,7 @@ h3{font-size:17px;margin:10px 0 2px;color:var(--cyan)}
       <button id="again" class="big">Znovu do vesmíru</button>
       <button id="albO" class="big alt"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="vertical-align:-3px"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z" fill="currentColor"/></svg> Album</button>
     </div>
-    <small id="rnote">Sektor začneš znovu se 3 životy, ale bez vylepšení, granulí a bodů.</small>
+    <small id="rnote">Sektor začneš znovu se 3 životy a se všemi vylepšeními, jen body se smažou.</small>
   </div>
 </section>
 
@@ -1372,7 +1372,7 @@ let albFrom='title';
 for(const id of['albT','albO'])$(id).onclick=()=>{albFrom=mode==='over'?'over':'title';if(!STK)makeStickers();
   $('stk').innerHTML=BOSSES.map((b,k)=>`<figure class="t${album[k]}"><img src="${STK[k]}" alt="">${album[k]?b.name:'?'}</figure>`).join('');showOv('album');$('albBack').focus()};
 $('albBack').onclick=()=>{showOv(albFrom);$(albFrom==='over'?'again':'go').focus()};
-$('retry').onclick=()=>{const s=sector;play();jumpTo(s*4+1)}; // znovu od 1. vlny sektoru, vylepšení a granule smazal reset()
+$('retry').onclick=()=>{const s=sector,{up,kib,lv}=P;play();Object.assign(P,{up,kib,lv});jumpTo(s*4+1)}; // znovu od 1. vlny sektoru: vylepšení, granule a laser zůstanou, body smaže reset()
 $('fsBtn').onclick=fsToggle;
 if(!(document.fullscreenEnabled||document.webkitFullscreenEnabled))$('fsBtn').remove();$('resume').onclick=togglePause;
 $('pauseBtn').onclick=togglePause;$('bombBtn').onclick=bomb;$('muteBtn').onclick=()=>{audioInit();setMute(!muted)};
